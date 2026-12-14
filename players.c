@@ -78,8 +78,12 @@ bool updatePlayer(int playerId, const char* name, int number,  Position position
 
     if (!validInput(name, number, position, teamId))
         return false;
-    int num = p->number;
-    if (num != number && isNumberTaken(teamId, number))
+    if ((p->teamId != teamId || p->number != number)
+        && isNumberTaken(teamId, number))
+    {
+        return false;
+    }
+    if (p->teamId != teamId && squadSize(teamId) >= MAX_SQUAD)
     {
         return false;
     }
